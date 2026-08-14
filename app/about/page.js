@@ -49,10 +49,8 @@ export default function AboutPage() {
                 O Bake05
               </h1>
               <p className="mt-6 text-lg text-gray-600 dark:text-gray-400">
-                Više od deset godina pouzdan smo servis za popravku računara,
-                laptopa i sve tehnike. Ono što je počelo kao hobi u garaži,
-                danas je servis s kompletnom ponudom usluga kojem vjeruju
-                stotine porodica i firmi.
+                Pouzdan smo servis za popravku računara,
+                laptopa i sve tehnike. Imamo kompletnu ponudu usluga.
               </p>
               <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
                 Vjerujemo da niko ne bi trebao biti taoc pokvarenog računara.

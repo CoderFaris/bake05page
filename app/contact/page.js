@@ -119,16 +119,6 @@ export default function ContactPage() {
               <aside className="space-y-6">
                 <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-800/50">
                   <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-                    Posjetite nas
-                  </h2>
-                  <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
-                    Glavna ulica 123
-                    <br />
-                    Sarajevo 71000
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-gray-200 bg-gray-50 p-6 dark:border-gray-800 dark:bg-gray-800/50">
-                  <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
                     Nazovite ili pišite
                   </h2>
                   <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
@@ -136,7 +126,7 @@ export default function ContactPage() {
                       href="tel:+38733123456"
                       className="transition-colors hover:text-blue-600 dark:hover:text-blue-400"
                     >
-                      +387 33 123 456
+                      +387 60 30 70 602
                     </a>
                     <br />
                     <a
@@ -156,7 +146,7 @@ export default function ContactPage() {
                     <br />
                     Sub: 10 – 16h
                     <br />
-                    Ned: Zatvoreno
+                    Ned: 10 - 15h
                   </p>
                 </div>
               </aside>

@@ -11,7 +11,7 @@ const navLinks = [
   { href: "/contact", text: "Kontakt" },
 ];
 
-const olxUrl = "https://www.olx.ba/";
+const olxUrl = "https://olx.ba/profil/BakirArtikli/aktivni";
 
 const olxFeatures = [
   "Novi i polovni računari po povoljnim cijenama",
