@@ -4,6 +4,7 @@ import { ReactTyped } from "react-typed";
 import Navbar from "@/components/Navbar";
 import Button from "@/components/Button";
 import Footer from "@/components/Footer";
+import PcCard from "@/components/PcCard";
 
 const navLinks = [
   { href: "/", text: "Početna" },
@@ -17,6 +18,78 @@ const olxFeatures = [
   "Novi i polovni računari po povoljnim cijenama",
   "Sklapanje računara tačno po vašim zahtjevima",
   "Svaki računar testiran i uz garanciju",
+];
+
+const pcsForSale = [
+  {
+    name: "Gaming računar — i5-12400F / RTX 3060",
+    price: 2400,
+    sold: false,
+    specs: [
+      { label: "Procesor", value: "Intel Core i5-12400F" },
+      { label: "Grafička kartica", value: "RTX 3060 12GB" },
+      { label: "RAM", value: "16GB DDR4 3200MHz" },
+      { label: "Disk", value: "512GB SSD NVMe" },
+    ],
+  },
+  {
+    name: "Office računar — Ryzen 5 5600G",
+    price: 1400,
+    sold: false,
+    specs: [
+      { label: "Procesor", value: "AMD Ryzen 5 5600G" },
+      { label: "Grafika", value: "Radeon Vega 7 (integrisana)" },
+      { label: "RAM", value: "16GB DDR4 3200MHz" },
+      { label: "Disk", value: "256GB SSD NVMe" },
+    ],
+  },
+  {
+    name: "Radna stanica — Ryzen 7 5800X / RTX 3060 Ti",
+    price: 3200,
+    sold: false,
+    specs: [
+      { label: "Procesor", value: "AMD Ryzen 7 5800X" },
+      { label: "Grafička kartica", value: "RTX 3060 Ti 8GB" },
+      { label: "RAM", value: "32GB DDR4 3600MHz" },
+      { label: "Disk", value: "1TB SSD NVMe" },
+    ],
+  },
+];
+
+const soldPcs = [
+  {
+    name: "Gaming računar — i7-12700K / RTX 3080",
+    price: 4200,
+    sold: true,
+    specs: [
+      { label: "Procesor", value: "Intel Core i7-12700K" },
+      { label: "Grafička kartica", value: "RTX 3080 10GB" },
+      { label: "RAM", value: "32GB DDR4 3600MHz" },
+      { label: "Disk", value: "1TB SSD NVMe" },
+    ],
+  },
+  {
+    name: "Gaming računar — Ryzen 5 3600 / GTX 1660 Super",
+    price: 1600,
+    sold: true,
+    specs: [
+      { label: "Procesor", value: "AMD Ryzen 5 3600" },
+      { label: "Grafička kartica", value: "GTX 1660 Super 6GB" },
+      { label: "RAM", value: "16GB DDR4 3200MHz" },
+      { label: "Disk", value: "512GB SSD" },
+    ],
+  },
+  {
+    name: "Polovni office računar — i5-8400",
+    price: 750,
+    sold: true,
+    specs: [
+      { label: "Procesor", value: "Intel Core i5-8400" },
+      { label: "Grafika", value: "Intel UHD 630" },
+      { label: "RAM", value: "8GB DDR4" },
+      { label: "Disk", value: "240GB SSD" },
+    ],
+  },
 ];
 
 const iconPaths = {
@@ -240,7 +313,7 @@ export default function Home() {
                     Novi i polovni, sklopljeni u našoj radnji
                   </p>
                   <p className="mt-3 text-2xl font-bold text-blue-600 dark:text-blue-400">
-                    od 1.200 KM
+                    od 50 KM
                   </p>
                 </div>
                 <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
@@ -248,6 +321,52 @@ export default function Home() {
                   na našem OLX shopu.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white dark:bg-gray-900">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+                  Računari u prodaji
+                </h2>
+                <p className="mt-3 max-w-2xl text-gray-600 dark:text-gray-400">
+                  Trenutno dostupni računari, spremni za kupovinu. Svaki je
+                  testiran i dolazi uz garanciju.
+                </p>
+              </div>
+              <Button
+                href={olxUrl}
+                variant="secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pogledaj sve na OLX-u
+              </Button>
+            </div>
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {pcsForSale.map((pc) => (
+                <PcCard key={pc.name} pc={pc} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-gray-100 dark:bg-gray-950">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+              Prodani računari
+            </h2>
+            <p className="mt-3 max-w-2xl text-gray-600 dark:text-gray-400">
+              Neki od računara koje smo nedavno sklopili i prodali. Ovako
+              nešto možete i vi naručiti — potpuno po svojoj mjeri.
+            </p>
+            <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {soldPcs.map((pc) => (
+                <PcCard key={pc.name} pc={pc} />
+              ))}
             </div>
           </div>
         </section>
