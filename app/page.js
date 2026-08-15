@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ReactTyped } from "react-typed";
 import Navbar from "@/components/Navbar";
 import Button from "@/components/Button";
@@ -18,78 +19,6 @@ const olxFeatures = [
   "Novi i polovni računari po povoljnim cijenama",
   "Sklapanje računara tačno po vašim zahtjevima",
   "Svaki računar testiran i uz garanciju",
-];
-
-const pcsForSale = [
-  {
-    name: "Gaming računar — i5-12400F / RTX 3060",
-    price: 2400,
-    sold: false,
-    specs: [
-      { label: "Procesor", value: "Intel Core i5-12400F" },
-      { label: "Grafička kartica", value: "RTX 3060 12GB" },
-      { label: "RAM", value: "16GB DDR4 3200MHz" },
-      { label: "Disk", value: "512GB SSD NVMe" },
-    ],
-  },
-  {
-    name: "Office računar — Ryzen 5 5600G",
-    price: 1400,
-    sold: false,
-    specs: [
-      { label: "Procesor", value: "AMD Ryzen 5 5600G" },
-      { label: "Grafika", value: "Radeon Vega 7 (integrisana)" },
-      { label: "RAM", value: "16GB DDR4 3200MHz" },
-      { label: "Disk", value: "256GB SSD NVMe" },
-    ],
-  },
-  {
-    name: "Radna stanica — Ryzen 7 5800X / RTX 3060 Ti",
-    price: 3200,
-    sold: false,
-    specs: [
-      { label: "Procesor", value: "AMD Ryzen 7 5800X" },
-      { label: "Grafička kartica", value: "RTX 3060 Ti 8GB" },
-      { label: "RAM", value: "32GB DDR4 3600MHz" },
-      { label: "Disk", value: "1TB SSD NVMe" },
-    ],
-  },
-];
-
-const soldPcs = [
-  {
-    name: "Gaming računar — i7-12700K / RTX 3080",
-    price: 4200,
-    sold: true,
-    specs: [
-      { label: "Procesor", value: "Intel Core i7-12700K" },
-      { label: "Grafička kartica", value: "RTX 3080 10GB" },
-      { label: "RAM", value: "32GB DDR4 3600MHz" },
-      { label: "Disk", value: "1TB SSD NVMe" },
-    ],
-  },
-  {
-    name: "Gaming računar — Ryzen 5 3600 / GTX 1660 Super",
-    price: 1600,
-    sold: true,
-    specs: [
-      { label: "Procesor", value: "AMD Ryzen 5 3600" },
-      { label: "Grafička kartica", value: "GTX 1660 Super 6GB" },
-      { label: "RAM", value: "16GB DDR4 3200MHz" },
-      { label: "Disk", value: "512GB SSD" },
-    ],
-  },
-  {
-    name: "Polovni office računar — i5-8400",
-    price: 750,
-    sold: true,
-    specs: [
-      { label: "Procesor", value: "Intel Core i5-8400" },
-      { label: "Grafika", value: "Intel UHD 630" },
-      { label: "RAM", value: "8GB DDR4" },
-      { label: "Disk", value: "240GB SSD" },
-    ],
-  },
 ];
 
 const iconPaths = {
@@ -166,6 +95,20 @@ export default function Home() {
     "vraćanje podataka",
     "ubrzanje računara",
   ];
+
+  const [pcs, setPcs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/pcs")
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => setPcs(data.pcs || []))
+      .catch(() => setPcs([]))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const forSale = pcs.filter((pc) => !pc.sold);
+  const sold = pcs.filter((pc) => pc.sold);
 
   return (
     <>
@@ -347,9 +290,17 @@ export default function Home() {
               </Button>
             </div>
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {pcsForSale.map((pc) => (
-                <PcCard key={pc.name} pc={pc} />
-              ))}
+              {loading ? (
+                <p className="col-span-full text-center text-gray-500 dark:text-gray-400">
+                  Učitavanje računara...
+                </p>
+              ) : forSale.length > 0 ? (
+                forSale.map((pc) => <PcCard key={pc.id} pc={pc} />)
+              ) : (
+                <p className="col-span-full text-center text-gray-500 dark:text-gray-400">
+                  Trenutno nema računara u prodaji.
+                </p>
+              )}
             </div>
           </div>
         </section>
@@ -364,9 +315,17 @@ export default function Home() {
               nešto možete i vi naručiti — potpuno po svojoj mjeri.
             </p>
             <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {soldPcs.map((pc) => (
-                <PcCard key={pc.name} pc={pc} />
-              ))}
+              {loading ? (
+                <p className="col-span-full text-center text-gray-500 dark:text-gray-400">
+                  Učitavanje računara...
+                </p>
+              ) : sold.length > 0 ? (
+                sold.map((pc) => <PcCard key={pc.id} pc={pc} />)
+              ) : (
+                <p className="col-span-full text-center text-gray-500 dark:text-gray-400">
+                  Još nema prodanih računara.
+                </p>
+              )}
             </div>
           </div>
         </section>
