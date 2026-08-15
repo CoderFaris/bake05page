@@ -1,4 +1,4 @@
-import { Redis } from "@upstash/redis";
+import { getRedis } from "@/lib/redis";
 
 export const runtime = "nodejs";
 
@@ -24,7 +24,7 @@ export async function PUT(request, { params }) {
   }
 
   try {
-    const redis = Redis.fromEnv();
+    const redis = getRedis();
     const pcs = (await redis.get(PCS_KEY)) || [];
     const idx = pcs.findIndex((p) => p.id === params.id);
     if (idx === -1) {
@@ -63,7 +63,7 @@ export async function DELETE(request, { params }) {
   }
 
   try {
-    const redis = Redis.fromEnv();
+    const redis = getRedis();
     const pcs = (await redis.get(PCS_KEY)) || [];
     const next = pcs.filter((p) => p.id !== params.id);
     await redis.set(PCS_KEY, next);

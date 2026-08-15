@@ -1,4 +1,4 @@
-import { Redis } from "@upstash/redis";
+import { getRedis } from "@/lib/redis";
 
 export const runtime = "nodejs";
 
@@ -86,7 +86,7 @@ const seedPcs = [
 ];
 
 async function getPcs() {
-  const redis = Redis.fromEnv();
+  const redis = getRedis();
   const data = await redis.get(PCS_KEY);
   if (Array.isArray(data)) return data;
   await redis.set(PCS_KEY, seedPcs);
@@ -142,7 +142,7 @@ export async function POST(request) {
     };
 
     pcs.push(pc);
-    const redis = Redis.fromEnv();
+    const redis = getRedis();
     await redis.set(PCS_KEY, pcs);
     return Response.json({ pc });
   } catch (err) {
